@@ -43,6 +43,7 @@ public class FightingGame {
         int wins = 0;   // 记录胜利了几场
 
         // 游戏当中，我是依次跟多个敌人进行战斗，直到我方的生命值为0，游戏才结束
+        // 外循环：跟多个敌人进行战斗
         // 循环来表示
         while(player.isAlive()){
             // 进入循环，开始准备战斗
@@ -71,13 +72,14 @@ public class FightingGame {
 
            // 5.3 战斗开始
            System.out.println("═══════════════════════════════════════");
-           System.out.println("⚔️ 第 "+ count +" 场战斗开始！对手: " + enemy.name);
+           System.out.println("⚔️   第  "+ count +" 场战斗开始！对手: " + enemy.name);
            
            // 跟当前的敌人是第几回合
            int round = 1;
+            // 内循环：跟单个敌人进行多轮战斗，直到有一方的血量为0才结束
            while(player.isAlive()){
             System.out.println("---------------------------------------");
-            System.out.println("⚔️ 第 【"+ round +"】 回合开始！");
+            System.out.println("⚔️   第 【"+ round +"】 回合开始！");
             // 显示双方的状态（生命值）
             // 打印敌我双方的血条
             System.out.println(getHealthBar(player.name,player.HP,player.maxHP));
@@ -110,8 +112,75 @@ public class FightingGame {
             // 如果玩家没有被击败，回合数+1，继续下一个回合
             round++;
            }
+        
+            // 5.8 跟单个敌人结束战斗(玩家胜利 继续战斗  玩家失败 游戏停止)（结算，回血，3场增加我方人物的属性点，询问y/n  y）
+            if(player.isAlive()){
+                // 计算玩家要恢复多少点血 20 - 40
+                int healHP = r.nextInt(21) + 20;
+                // 恢复玩家的生命值
+                player.heal(healHP);
+                // 💚 战斗结束！你恢复了 37 点生命值
+                System.out.println("💚 战斗结束！你恢复了 " + healHP + " 点生命值");
+                System.out.println("🏆 当前胜场: " + wins);
+                System.out.println("══════════════════════════════════════════════════════════════════════════════");
+            }
+            // 5.9 每胜利3场，增加我方人物的属性点
+            // 当前玩家要存活
+            if(player.isAlive() && wins > 0 && wins % 3 == 0){
+                System.out.println("⭐ 恭喜！你获得了属性提升！");
+                // 提升最大生命值
+                player.maxHP += 30;
+                player.attack += 5;
+                player.defense += 3;
+                System.out.println("最大生命值 + 30，攻击力 + 5，防御力 + 3");
+                System.out.println("当前属性：" + player.show());
+
+                // 5.10 询问玩家是否继续
+                if(player.isAlive()){
+                    System.out.println("是否继续下一场战斗？（y/n）");
+                    Scanner sc = new Scanner(System.in);
+                    String choice = sc.next();
+                    if(choice.equalsIgnoreCase("y")){
+                        // 继续下一场战斗
+                        count++;
+                        continue;
+                    }else if(choice.equalsIgnoreCase("n")){
+                        // 表示玩家不想继续玩了，跳出循环，整个游戏全部结束
+                        break;
+                    }else{
+                        System.out.println("没有这个选项，默认游戏继续");
+                        count++;
+                        continue;
+                    }
+                }
+                
+
+                // 提升攻击力
+                player.attack += 2;
+
+                // 提升防御力
+                player.defense += 10;
+
+            }
         }
-    } 
+    
+        // 6. 游戏的最终结算
+        System.out.println("══════════════════════════════════════════════════════════════════════════════");
+        System.out.println("游戏结束！");
+        System.out.println("总胜场： " + wins);
+        System.out.println("感谢游玩文字格斗游戏~");
+        // 停止虚拟机运行
+        System.exit(0);
+    
+} 
+
+     
+     
+
+
+
+
+
 
     // 作用：用来创建一个玩家的角色
     // 参数：用户名
