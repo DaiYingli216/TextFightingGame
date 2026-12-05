@@ -10,14 +10,15 @@ public class Character {
     public Character(){
        
     }
+     // 刚创建人物的时候，血是满的
     public Character(String name,int HP,int attack,int defense){
         this.name = name;
         this.HP = HP;
-        this.maxHP = maxHP;
+        this.maxHP = HP;
         this.attack = attack;
         this.defense = defense;
     }
-
+// 行为：判断人物是否存活、恢复血量、受到伤害、展示人物的属性值
     // 1. 判断是否存活
     public boolean isAlive(){
         return HP > 0;
